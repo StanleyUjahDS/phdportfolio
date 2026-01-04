@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanley Ujah | Academic Portfolio</title>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #020617;       /* Slate 950 */
+            --card-bg: #0f172a;        /* Slate 900 */
+            --card-border: #1e293b;    /* Slate 800 */
+            --text-main: #cbd5e1;      /* Slate 300 */
+            --text-muted: #94a3b8;     /* Slate 400 */
+            --text-heading: #ffffff;   /* White */
+            
+            --accent-blue: #3b82f6;    /* Blue 500 */
+            --accent-green: #10b981;   /* Emerald 500 */
+            --accent-amber: #f59e0b;   /* Amber 500 */
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            color: var(--text-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+        h2 { font-size: 2rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        
+        a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        
+        .font-mono { font-family: var(--font-mono); }
+        .text-blue { color: var(--accent-blue); }
+        .text-green { color: var(--accent-green); }
+        .text-white { color: var(--text-heading); }
+        .text-sm { font-size: 0.875rem; }
+        .text-xs { font-size: 0.75rem; }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 { grid-template-columns: 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+
+        @media (min-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            h1 { font-size: 4rem; }
+        }
+
+        /* --- BACKGROUND BLOBS --- */
+        .bg-blob {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .blob-blue { top: -20%; right: -10%; background: var(--accent-blue); }
+        .blob-green { bottom: -20%; left: -10%; background: var(--accent-green); }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--card-border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            letter-spacing: -0.05em;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+
+        .nav-link:hover { color: var(--text-heading); }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .mobile-btn {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links { display: flex; }
+            .mobile-btn { display: none; }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1rem;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+        .mobile-menu.active { display: flex; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 10rem;
+            padding-bottom: 6rem;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            background: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        .hero-text { margin-bottom: 2rem; max-width: 48rem; font-size: 1.125rem; }
+        .hero-text-highlight { color: var(--text-heading); font-weight: 500; }
+        .hero-subtext {
+            border-left: 2px solid var(--card-border);
+            padding-left: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-muted);
+        }
+
+        .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+        }
+        .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+
+        .btn-secondary {
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+        .btn-secondary:hover { border-color: var(--text-muted); color: white; }
+
+        /* Visual Graphic in Hero */
+        .hero-visual {
+            display: none;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .hero-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: center; }
+            .hero-visual { display: block; }
+        }
+        .hero-visual-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.5;
+        }
+
+        /* --- CARDS & ITEMS --- */
+        .card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+        .card:hover {
+            background: rgba(15, 23, 42, 0.7);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .interest-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            border-radius: 0.5rem;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-blue); }
+
+        /* --- PROJECT CARDS --- */
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            opacity: 0.5;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            background: var(--card-border);
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            background: rgba(2, 6, 23, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+        }
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+            padding-bottom: 0.5rem;
+        }
+        .metric-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .metric-val { color: white; font-weight: 700; }
+
+        /* --- EDUCATION TIMELINE --- */
+        .timeline {
+            border-left: 2px solid var(--card-border);
+            padding-left: 2rem;
+            margin-left: 1rem;
+        }
+        .timeline-item { position: relative; margin-bottom: 3rem; }
+        .timeline-dot {
+            position: absolute;
+            left: -2.6rem;
+            top: 0.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            background: var(--bg-color);
+            border: 4px solid var(--accent-blue);
+            border-radius: 50%;
+        }
+        
+        /* --- CONTACT --- */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            min-width: 250px;
+            transition: all 0.3s;
+        }
+        .contact-card:hover { border-color: var(--accent-blue); transform: translateY(-5px); }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .social-icon { width: 32px; height: 32px; color: var(--text-muted); transition: color 0.2s; }
+        .social-icon:hover { color: white; transform: scale(1.1); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Blobs -->
+    <div class="bg-blob blob-blue"></div>
+    <div class="bg-blob blob-green"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                S.Ujah<span class="text-blue">.</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#about" class="nav-link">Profile</a>
+                <a href="#research" class="nav-link">Interests</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#references" class="nav-link">References</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+
+            <button class="mobile-btn" id="mobileMenuBtn">
+                <i data-lucide="menu" width="24" height="24"></i>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about" class="nav-link">Profile</a>
+            <a href="#research" class="nav-link">Interests</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#references" class="nav-link">References</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="hero">
+        <div class="container hero-layout">
+            <div>
+                <div class="badge">
+                    <div class="pulse-dot"></div>
+                    Prospective PhD Researcher
+                </div>
+                <h1>Stanley Ujah</h1>
+                <p class="hero-text">
+                    Specializing in <span class="text-white">Data Science</span>, <span class="text-white">AI</span>, and <span class="text-white">Blockchain Systems</span>.
+                </p>
+                <div class="hero-subtext">
+                    I combine quantitative analysis and applied machine learning with a focus on security, scalability, and governance in decentralized systems. My objective is to develop theoretically grounded and empirically rigorous research with real-world impact in DeFi and intelligent data-driven decision-making.
+                </div>
+                
+                <div class="btn-group">
+                    <a href="#projects" class="btn btn-primary">
+                        View Academic Projects <i data-lucide="chevron-right" width="16" height="16"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        Contact Me <i data-lucide="mail" width="16" height="16"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-visual-grid"></div>
+                <div style="position: relative; z-index: 2; display: grid; gap: 1rem;">
+                    <div style="display:flex; align-items:center; gap:1rem; color: #cbd5e1;">
+                        <i data-lucide="terminal" class="text-blue"></i> <span class="font-mono text-sm">Solidity & Foundry</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:1rem; color: #cbd5e1;">
+                        <i data-lucide="activity" class="text-green"></i> <span class="font-mono text-sm">Quantitative Analysis</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:1rem; color: #cbd5e1;">
+                        <i data-lucide="database" style="color: #a855f7;"></i> <span class="font-mono text-sm">SQL & NoSQL Design</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:1rem; color: #cbd5e1;">
+                        <i data-lucide="shield-check" style="color: #f59e0b;"></i> <span class="font-mono text-sm">Governance Systems</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Interests -->
+    <section id="research" class="section">
+        <div class="container">
+            <div style="margin-bottom: 3rem;">
+                <h2 style="display: flex; align-items: center; gap: 0.75rem;">
+                    <i data-lucide="book-open" class="text-blue"></i> Research Interests
+                </h2>
+                <p class="text-muted text-sm">Key areas of academic inquiry and technical focus.</p>
+            </div>
+            
+            <div class="grid grid-2 grid-3">
+                <div class="interest-item"><div class="dot"></div> Blockchain Systems (Crypto & Non-Crypto)</div>
+                <div class="interest-item"><div class="dot"></div> Security & Scalability of Distributed Systems</div>
+                <div class="interest-item"><div class="dot"></div> AI & Machine Learning in Financial Markets</div>
+                <div class="interest-item"><div class="dot"></div> Decentralized Finance (DeFi) & Digital Assets</div>
+                <div class="interest-item"><div class="dot"></div> Data Governance & Transparency</div>
+                <div class="interest-item"><div class="dot"></div> Blockchain & AI Integration</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 style="margin-bottom: 3rem; display: flex; align-items: center; gap: 0.75rem;">
+                <i data-lucide="file-code" class="text-blue"></i> Research & Academic Projects
+            </h2>
+
+            <div class="grid grid-1" style="gap: 4rem;">
+                
+                <!-- Project 1: BTC Dragon -->
+                <div class="project-card">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                        <div>
+                            <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                                <span class="badge">Live Blockchain Project</span>
+                                <span class="font-mono text-xs text-muted">Self-Directed • 2022–2023</span>
+                            </div>
+                            <h3>BTC Dragon: Tokenomics & Governance</h3>
+                            <p style="margin-bottom: 1.5rem; color: var(--text-main);">
+                                Designed, developed, and deployed a <strong>BEP-20 token on Binance Smart Chain (BSC)</strong>. This project served as a live environment to test core token functionality, economic theories, and community engagement utilities. 
+                            </p>
+                            <p class="text-sm" style="margin-bottom: 2rem; border-left: 2px solid rgba(59, 130, 246, 0.5); padding-left: 1rem; color: var(--text-muted);">
+                                <strong>Methodology:</strong> Implemented verifiable on-chain metrics, renounced ownership for decentralized governance, and optimized smart contracts for gas efficiency.
+                            </p>
+                            
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <a href="https://bscscan.com/token/0x1ee8a2f28586e542af677eb15fd00430f98d8fd8" target="_blank" class="btn btn-secondary text-xs">
+                                    <i data-lucide="external-link" width="14"></i> BscScan
+                                </a>
+                                <a href="https://dexscreener.com/bsc/0x59670d4ac4862b5b9c495ca31a2a4bc6fd1d0101" target="_blank" class="btn btn-secondary text-xs">
+                                    <i data-lucide="activity" width="14"></i> DEXScreener
+                                </a>
+                                <a href="https://coinmarketcap.com/currencies/btcdragon-lol/?utm_source=chatgpt.com" target="_blank" class="btn btn-secondary text-xs">
+                                    <i data-lucide="globe" width="14"></i> CoinMarketCap
+                                </a>
+                                <a href="https://x.com/BTCDragonToken" target="_blank" class="btn btn-secondary text-xs">
+                                    X (Twitter)
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Metrics -->
+                        <div class="metrics-grid">
+                            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; letter-spacing: 0.1em;">Live Statistics</div>
+                            <div class="metric-row"><span>Holders</span> <span class="metric-val">5,958</span></div>
+                            <div class="metric-row"><span>Transfers</span> <span class="metric-val">56,948</span></div>
+                            <div class="metric-row"><span>Market Cap</span> <span class="metric-val">~$50,000</span></div>
+                            <div class="metric-row"><span>Liquidity</span> <span class="metric-val text-green">&gt; $29,000</span></div>
+                            <div class="metric-row" style="border: none; padding-top: 0.5rem; margin-top: 0.5rem; border-top: 1px solid var(--card-border);">
+                                <span class="text-xs text-muted">Max Supply</span> <span class="text-xs">434.4B</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Projects Grid -->
+                <div class="grid grid-2">
+                    <!-- MSc -->
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <h3>Stock Market Prediction (AI/ML)</h3>
+                                <p class="text-xs text-blue font-mono">MSc Dissertation</p>
+                            </div>
+                            <i data-lucide="cpu" class="text-muted"></i>
+                        </div>
+                        <p class="text-sm" style="font-style: italic; color: var(--text-main); margin-bottom: 1rem;">"Stock Market Prediction Using Machine Learning: A Case Study on Investment Banking in the S&P 500"</p>
+                        <p class="text-sm text-muted" style="margin-bottom: 1.5rem;">Designed regression and time-series models integrating historical market data with technical indicators. Compared baseline models vs LSTM.</p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Time-Series</span>
+                        </div>
+                    </div>
+
+                    <!-- ChainEquity -->
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <h3>ChainEquity Platform</h3>
+                                <p class="text-xs text-blue font-mono">Collaborative Enterprise Project</p>
+                            </div>
+                            <i data-lucide="database" class="text-muted"></i>
+                        </div>
+                        <p class="text-sm text-muted" style="margin-bottom: 1.5rem;">Designed a blockchain-based platform to manage IPOs. Developed solutions for transparency and equity tokenization.</p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span class="tag">Enterprise Blockchain</span><span class="tag">Tokenization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 style="margin-bottom: 3rem; display: flex; align-items: center; gap: 0.75rem;">
+                <i data-lucide="briefcase" class="text-blue"></i> Professional Experience
+            </h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Self-directed Blockchain Developer</h3>
+                    <div class="text-blue font-mono text-sm" style="margin-bottom: 0.5rem;">2022 – 2023</div>
+                    <p class="text-sm text-muted">Designed and deployed BTC Dragon Token. Managed tokenomics, utilities, and community ecosystem growth.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="border-color: #64748b;"></div>
+                    <h3>Brand Builder & Blockchain Developer</h3>
+                    <div class="text-muted text-sm">X8C Blockchain Marketing Agency, Australia</div>
+                    <div class="text-blue font-mono text-sm" style="margin-bottom: 0.5rem;">2021 – 2024</div>
+                    <p class="text-sm text-muted">Developed marketing strategies and community engagement for blockchain projects. Built blockchain-related utilities and applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div>
+                    <h2 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <i data-lucide="school" class="text-blue"></i> Education
+                    </h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3>MSc Data Science</h3>
+                            <div class="text-blue font-mono text-sm" style="margin-bottom: 0.5rem;">University of Chester, UK • 2025</div>
+                            <div class="card" style="padding: 1rem;">
+                                <div class="text-sm text-heading" style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i data-lucide="award" class="text-amber-500" width="16"></i> Grade: Merit
+                                </div>
+                                <p class="text-xs text-muted" style="font-style: italic;">Dissertation: "Stock Market Prediction Using Machine Learning"</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot" style="border-color: #64748b;"></div>
+                            <h3>BSc Mathematics</h3>
+                            <div class="text-blue font-mono text-sm" style="margin-bottom: 0.5rem;">Federal University of Agriculture, Nigeria • 2021</div>
+                            <p class="text-sm text-muted">Grade: 2:1 (Second Class Upper)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <i data-lucide="terminal" class="text-blue"></i> Technical Skills
+                    </h2>
+                    <div class="grid" style="gap: 1.5rem;">
+                        <div>
+                            <h4 style="border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase;">Development & Blockchain</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <span class="tag">Python</span><span class="tag">Solidity (EVM Certified)</span><span class="tag">Smart Contracts</span><span class="tag">DeFi</span><span class="tag">Tokenomics</span><span class="tag">Flutter/Dart</span><span class="tag">Firebase</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase;">Data Science & Databases</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Regression</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase;">Tools</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <span class="tag">Git</span><span class="tag">Jupyter</span><span class="tag">VS Code</span><span class="tag">DEXScreener</span><span class="tag">BscScan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- References -->
+    <section id="references" class="section">
+        <div class="container">
+            <h2 style="margin-bottom: 3rem; display: flex; align-items: center; gap: 0.75rem;">
+                <i data-lucide="users" class="text-blue"></i> Academic References
+            </h2>
+            <div class="grid grid-2 grid-3">
+                <div class="card">
+                    <h3>Dr. Paul Augustine Ejegwa</h3>
+                    <p class="text-xs text-blue" style="margin-bottom: 1rem;">Joseph Sarwuan Tarka University, Nigeria</p>
+                    <a href="mailto:ejegwa.augustine@uam.edu.ng" class="text-sm text-muted" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i data-lucide="mail" width="14"></i> ejegwa.augustine@uam.edu.ng
+                    </a>
+                    <div class="text-xs text-muted"><strong>Expertise:</strong> Mathematics, Algebra, Quantitative Analysis</div>
+                </div>
+                <div class="card">
+                    <h3>Paul Underhill</h3>
+                    <p class="text-xs text-green" style="margin-bottom: 1rem;">Senior Lecturer, Data Science</p>
+                    <a href="mailto:p.underhill@chester.ac.uk" class="text-sm text-muted" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i data-lucide="mail" width="14"></i> p.underhill@chester.ac.uk
+                    </a>
+                    <div class="text-xs text-muted"><strong>Expertise:</strong> Data Science, ML, Predictive Analytics</div>
+                </div>
+                <div class="card">
+                    <h3>Dr. Bismark Asare</h3>
+                    <p class="text-xs text-amber-500" style="margin-bottom: 1rem;">Senior Lecturer, Faculty of Science</p>
+                    <a href="mailto:b.asare@chester.ac.uk" class="text-sm text-muted" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i data-lucide="mail" width="14"></i> b.asare@chester.ac.uk
+                    </a>
+                    <div class="text-xs text-muted"><strong>Expertise:</strong> Blockchain, Smart Contracts, DeFi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+        <div class="container" style="text-align: center;">
+            <h2>Contact</h2>
+            <p class="text-muted" style="max-width: 600px; margin: 0 auto 3rem auto;">I am actively seeking doctoral training and research opportunities.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i data-lucide="map-pin" class="text-blue" width="32" height="32" style="margin-bottom: 1rem;"></i>
+                    <div class="text-sm text-muted">Location</div>
+                    <div class="text-heading font-medium">Liverpool, UK</div>
+                </div>
+                <a href="mailto:StanleyujahDS@gmail.com" class="contact-card">
+                    <i data-lucide="mail" class="text-blue" width="32" height="32" style="margin-bottom: 1rem;"></i>
+                    <div class="text-sm text-muted">Email</div>
+                    <div class="text-heading font-medium">StanleyujahDS@gmail.com</div>
+                </a>
+                <a href="tel:+447551113573" class="contact-card">
+                    <i data-lucide="phone" class="text-green" width="32" height="32" style="margin-bottom: 1rem;"></i>
+                    <div class="text-sm text-muted">Phone</div>
+                    <div class="text-heading font-medium">+44 7551 113573</div>
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/StanleyUjahDS" target="_blank" class="social-icon"><i data-lucide="github"></i></a>
+                <a href="https://www.linkedin.com/in/stanley-ujah-385ba235a" target="_blank" class="social-icon"><i data-lucide="linkedin"></i></a>
+            </div>
+
+            <div class="text-xs text-muted font-mono" style="margin-top: 3rem;">
+                &copy; <span id="year"></span> Stanley Ujah.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const btn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
